@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administration - Avenir'Hoenheim">
+  <title>Demandes d'inscription - Avenir'Hoenheim</title>
+
+  <link rel="icon" type="image/png" href="logo.avif">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .admin-section {
+      padding-top: 100px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--background-alt) 0%, #e8f5e0 100%);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .admin-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .admin-count {
+      background: var(--primary);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .inscription-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .inscription-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .card-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .card-date {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      background: var(--background-alt);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+
+    .card-info-item svg {
+      flex-shrink: 0;
+      color: var(--secondary);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-small {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-view {
+      background: var(--secondary);
+      color: white;
+      border: none;
+    }
+
+    .btn-view:hover {
+      background: var(--secondary-dark);
+    }
+
+    .btn-delete {
+      background: transparent;
+      color: #e53e3e;
+      border: 2px solid #e53e3e;
+    }
+
+    .btn-delete:hover {
+      background: #e53e3e;
+      color: white;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      padding: 28px 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      color: var(--text-light);
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 24px 28px 28px;
+    }
+
+    .detail-item {
+      margin-bottom: 20px;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      background: var(--white);
+      border-radius: 20px;
+    }
+
+    .empty-state svg {
+      margin-bottom: 24px;
+      color: var(--text-light);
+    }
+
+    .empty-state h2 {
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .empty-state p {
+      color: var(--text-light);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1.1rem;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 768px) {
+      .admin-title {
+        font-size: 1.5rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-kBskn0VRNH9cJJrajRkXilq4XD9XpL.avif"
+          alt="Logo Avenir'Hoenheim" class="logo-img">
+        <span class="logo-text">Avenir'Hoenheim</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="index.html#association" class="nav-link">L'association</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Admin Section -->
+  <section class="admin-section">
+    <div class="container">
+      <div class="admin-header">
+        <h1 class="admin-title">Demandes d'inscription</h1>
+        <span class="admin-count" id="count">Chargement...</span>
+      </div>
+
+      <div id="inscriptions-container">
+        <div class="loading">Chargement des demandes...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Details</h2>
+        <button class="modal-close" id="modal-close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Content will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>2025 Avenir'Hoenheim - Administration</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAhttV5hnAHxKm7bEviVCfhY8wg5qCxeL8",
+      authDomain: "avenir-hoenheim.firebaseapp.com",
+      databaseURL: "https://avenir-hoenheim-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "avenir-hoenheim",
+      storageBucket: "avenir-hoenheim.firebasestorage.app",
+      messagingSenderId: "656912969027",
+      appId: "1:656912969027:web:6054d51bd0df8e2ab993f6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    const container = document.getElementById('inscriptions-container');
+    const countEl = document.getElementById('count');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalClose = document.getElementById('modal-close');
+
+    let inscriptionsData = {};
+
+    function formatDate(isoString) {
+      const date = new Date(isoString);
+      return date.toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function renderCards(data) {
+      inscriptionsData = data || {};
+      const entries = Object.entries(inscriptionsData);
+      
+      countEl.textContent = entries.length + ' demande' + (entries.length > 1 ? 's' : '');
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <h2>Aucune demande</h2>
+            <p>Il n'y a pas encore de demande d'inscription.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort by date (newest first)
+      entries.sort((a, b) => new Date(b[1].dateInscription) - new Date(a[1].dateInscription));
+
+      container.innerHTML = `
+        <div class="cards-grid">
+          ${entries.map(([id, data]) => `
+            <div class="inscription-card" data-id="${id}">
+              <div class="card-header">
+                <h3 class="card-name">${data.nom}</h3>
+                <span class="card-date">${formatDate(data.dateInscription)}</span>
+              </div>
+              <div class="card-info">
+                <div class="card-info-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                  <span>${data.email}</span>
+                </div>
+                <div class="card-info-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  </svg>
+                  <span>${data.telephone}</span>
+                </div>
+                <div class="card-info-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+                  </svg>
+                  <span>${data.profession}</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-small btn-view" onclick="event.stopPropagation(); openModal('${id}')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                  </svg>
+                  Voir
+                </button>
+                <button class="btn-small btn-delete" onclick="event.stopPropagation(); deleteInscription('${id}')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                  </svg>
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.openModal = function(id) {
+      const data = inscriptionsData[id];
+      if (!data) return;
+
+      modalTitle.textContent = data.nom;
+      modalBody.innerHTML = `
+        <div class="detail-item">
+          <div class="detail-label">Date de naissance</div>
+          <div class="detail-value">${data.dateNaissance}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Lieu de naissance</div>
+          <div class="detail-value">${data.lieuNaissance}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Nationalite</div>
+          <div class="detail-value">${data.nationalite}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Adresse</div>
+          <div class="detail-value">${data.adresse}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Email</div>
+          <div class="detail-value"><a href="mailto:${data.email}" style="color: var(--secondary)">${data.email}</a></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Telephone</div>
+          <div class="detail-value"><a href="tel:${data.telephone}" style="color: var(--secondary)">${data.telephone}</a></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Profession</div>
+          <div class="detail-value">${data.profession}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Date d'inscription</div>
+          <div class="detail-value">${formatDate(data.dateInscription)}</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-small btn-delete" onclick="deleteInscription('${id}'); closeModal();">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+            </svg>
+            Supprimer cette demande
+          </button>
+        </div>
+      `;
+      modalOverlay.classList.add('active');
+    }
+
+    window.closeModal = function() {
+      modalOverlay.classList.remove('active');
+    }
+
+    window.deleteInscription = async function(id) {
+      if (!confirm('Etes-vous sur de vouloir supprimer cette demande ?')) return;
+
+      try {
+        await remove(ref(database, 'inscriptions/' + id));
+      } catch (error) {
+        alert('Erreur lors de la suppression.');
+      }
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // Listen for realtime updates
+    onValue(ref(database, 'inscriptions'), (snapshot) => {
+      renderCards(snapshot.val());
+    });
+  </script>
+</body>
+
+</html>

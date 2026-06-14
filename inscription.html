@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demande d'inscription - Avenir'Hoenheim">
+  <title>Inscription - Avenir'Hoenheim</title>
+
+  <link rel="icon" type="image/png" href="logo.avif">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-kBskn0VRNH9cJJrajRkXilq4XD9XpL.avif"
+          alt="Logo Avenir'Hoenheim" class="logo-img">
+        <span class="logo-text">Avenir'Hoenheim</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="index.html#association" class="nav-link">L'association</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Form Section -->
+  <section class="section form-section">
+    <div class="container">
+      <div class="form-wrapper">
+        <h1 class="form-title">Demande d'inscription</h1>
+        <p class="form-subtitle">Rejoignez Avenir'Hoenheim et devenez benevole</p>
+
+        <form class="inscription-form" id="inscription-form">
+          <div class="form-group">
+            <label for="nom" class="form-label">Nom et prenom(s) <span class="required">*</span></label>
+            <input type="text" id="nom" name="nom" class="form-input" required placeholder="Votre nom complet">
+          </div>
+
+          <div class="form-group">
+            <label for="date-naissance" class="form-label">Date de naissance <span class="required">*</span></label>
+            <input type="date" id="date-naissance" class="form-input" required>
+            <!-- Champ cache qui contient la date au format dd/mm/yyyy envoye dans l'email -->
+            <input type="hidden" id="date-naissance-fr" name="date-naissance">
+          </div>
+
+          <div class="form-group">
+            <label for="lieu-naissance" class="form-label">Lieu de naissance <span class="required">*</span></label>
+            <input type="text" id="lieu-naissance" name="lieu-naissance" class="form-input" required placeholder="Ville de naissance">
+          </div>
+
+          <div class="form-group">
+            <label for="nationalite" class="form-label">Nationalite <span class="required">*</span></label>
+            <input type="text" id="nationalite" name="nationalite" class="form-input" required placeholder="Votre nationalite">
+          </div>
+
+          <div class="form-group">
+            <label for="adresse" class="form-label">Adresse <span class="required">*</span></label>
+            <textarea id="adresse" name="adresse" class="form-input form-textarea" required placeholder="Votre adresse complete"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Adresse mail <span class="required">*</span></label>
+            <input type="email" id="email" name="email" class="form-input" required placeholder="exemple@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="telephone" class="form-label">Numero de telephone <span class="required">*</span></label>
+            <input type="tel" id="telephone" name="telephone" class="form-input" required placeholder="06 12 34 56 78">
+          </div>
+
+          <div class="form-group">
+            <label for="profession" class="form-label">Profession <span class="required">*</span></label>
+            <input type="text" id="profession" name="profession" class="form-input" required placeholder="Votre profession">
+          </div>
+
+          <div class="form-notice">
+            <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <p>
+              Nous avons besoin de ces renseignements dans le cadre de l'assurance multirisques que nous souscrivons, afin que nous soyons couverts durant nos interventions dans les etablissements scolaires.
+              <br><br>
+              Lors de votre engagement dans l'association Avenir'Hoenheim, la cotisation annuelle vous est demandee, elle couvre les frais d'assurance.
+            </p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg form-submit">
+            Envoyer ma demande
+          </button>
+        </form>
+
+        <div class="form-success" id="form-success" style="display: none;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="var(--primary)">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          <h2>Merci pour votre inscription !</h2>
+          <p>Nous avons bien recu votre demande. Nous vous contacterons tres prochainement.</p>
+          <a href="index.html" class="btn btn-primary">Retour a l'accueil</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>2025 Avenir'Hoenheim - Association de soutien scolaire a Hoenheim</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- Librairie EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+
+    const EMAILJS_PUBLIC_KEY = "tx2VWcm9uOyQJ0rAG";
+    const EMAILJS_SERVICE_ID = "service_31xc2ix";
+    const EMAILJS_TEMPLATE_ID = "template_88slf4s";
+
+    // Initialisation d'EmailJS
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    const form = document.getElementById('inscription-form');
+    const formSuccess = document.getElementById('form-success');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.textContent = 'Envoi en cours...';
+      submitBtn.disabled = true;
+
+      // Conversion de la date du format yyyy-mm-dd (input date) vers dd/mm/yyyy
+      const dateValue = document.getElementById('date-naissance').value; // ex: 2010-05-23
+      if (dateValue) {
+        const [annee, mois, jour] = dateValue.split('-');
+        document.getElementById('date-naissance-fr').value = `${jour}/${mois}/${annee}`;
+      }
+
+      // Les noms (name="...") des champs du formulaire sont envoyes
+      // automatiquement et peuvent etre utilises dans le template EmailJS
+      try {
+        await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form);
+        form.style.display = 'none';
+        formSuccess.style.display = 'block';
+        document.querySelector('.form-wrapper').scrollIntoView({ behavior: 'smooth' });
+      } catch (error) {
+        alert('Une erreur est survenue. Veuillez reessayer.');
+        submitBtn.textContent = 'Envoyer ma demande';
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>
